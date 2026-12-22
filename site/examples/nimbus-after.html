@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nimbus AI · 把工作放回一页上</title>
+  <style>
+    :root{--paper:#f2ecdf;--surface:#fffdf7;--ink:#1c1a16;--ink2:#51483b;--red:#a93d2b;--line:#cfc4ae;--green:#2f654f}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.8 "Songti SC","STSong","Noto Serif SC",SimSun,serif}
+    a{color:inherit}
+    .skip{position:absolute;left:-9999px;top:0;background:var(--ink);color:var(--surface);padding:10px 14px}
+    .skip:focus{left:12px;z-index:9}
+    .wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+    .nav{display:flex;align-items:center;gap:26px;min-height:76px;border-bottom:2px solid var(--ink)}
+    .brand{display:flex;align-items:center;gap:10px;font:700 19px/1 "Georgia",serif;text-decoration:none;letter-spacing:.01em}
+    .brand i{display:grid;place-items:center;width:27px;height:27px;background:var(--ink);color:var(--paper);font:700 16px/1 "Georgia",serif;font-style:normal}
+    .nav nav{display:flex;gap:22px;margin-left:auto;font-size:14px}
+    .nav nav a{text-decoration:none;border-bottom:1px solid transparent;padding:8px 0}
+    .nav nav a:hover{border-bottom-color:var(--red)}
+    .nav .go{display:inline-flex;align-items:center;min-height:42px;padding:7px 15px;background:var(--ink);color:var(--paper);text-decoration:none;font-size:14px}
+    main{display:block}
+    .hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(310px,.85fr);gap:clamp(30px,6vw,86px);align-items:end;padding:clamp(58px,9vw,113px) 0 clamp(55px,8vw,96px)}
+    .label{margin:0;color:var(--red);font:11px/1.4 "Palatino Linotype","Georgia",serif;letter-spacing:.12em;text-transform:uppercase}
+    h1,h2{margin:0;font-family:"STSong","Songti SC","SimSun",serif;font-weight:700;letter-spacing:.01em}
+    h1{font-size:clamp(52px,7.2vw,98px);line-height:1.08;margin-top:16px}
+    h1 em{color:var(--red);font-style:normal}
+    .hero p:not(.label){max-width:28em;margin:24px 0 0;color:var(--ink2);font-size:clamp(17px,1.55vw,21px);line-height:1.85}
+    .actions{display:flex;align-items:center;gap:22px;margin-top:28px}
+    .button{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:9px 19px;background:var(--red);color:var(--surface);text-decoration:none;font-size:16px;border:1px solid var(--red)}
+    .button:hover{background:var(--ink);border-color:var(--ink)}
+    .text-link{font-size:15px;color:var(--ink2);text-decoration-color:var(--red);text-underline-offset:4px}
+    .today{background:var(--surface);border:1px solid var(--ink);box-shadow:7px 7px 0 var(--red);padding:20px 20px 15px}
+    .today>header{display:flex;justify-content:space-between;gap:12px;padding-bottom:12px;border-bottom:2px solid var(--ink);font:14px/1.5 "Songti SC",serif}
+    .today>header span{color:var(--red);font:10px/1.5 "Cascadia Code",Consolas,monospace;letter-spacing:.05em}
+    .today ol{list-style:none;margin:0;padding:0}
+    .today li{display:flex;gap:11px;align-items:flex-start;padding:16px 0;border-bottom:1px solid var(--line)}
+    .today .tick{display:grid;place-items:center;flex:none;width:21px;height:21px;margin-top:3px;border:1px solid var(--ink);color:var(--green);font:17px/1 "Georgia",serif}
+    .today li strong{display:block;font-weight:600;font-size:16px;line-height:1.55}
+    .today li small{display:block;color:var(--ink2);font:12px/1.6 "Songti SC",serif}
+    .today>footer{padding-top:12px;color:var(--ink2);font:11px/1.6 "Cascadia Code",Consolas,monospace}
+    .features{border-top:2px solid var(--ink);padding:50px 0 30px}
+    .features h2,.note h2,.end h2{font-size:clamp(32px,3.7vw,52px);line-height:1.2}
+    .features>header{display:flex;justify-content:space-between;gap:25px;align-items:flex-end;margin-bottom:28px}
+    .features>header p{max-width:29em;margin:0;color:var(--ink2);font-size:15px}
+    .feature{display:grid;grid-template-columns:minmax(170px,.55fr) minmax(0,1fr);gap:clamp(20px,4vw,70px);padding:24px 0;border-top:1px solid var(--line)}
+    .feature h3{font:clamp(22px,2vw,30px)/1.4 "STSong","Songti SC",serif;margin:0}
+    .feature p{margin:0;color:var(--ink2);font-size:15.5px;line-height:1.95}
+    .note{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(25px,6vw,84px);padding:44px 0 54px;border-top:2px solid var(--ink)}
+    .note p{margin:8px 0 0;color:var(--ink2);font-size:15.5px;line-height:1.95}
+    .note blockquote{margin:0;padding-left:18px;border-left:3px solid var(--red);font:clamp(21px,2.2vw,28px)/1.7 "STSong","Songti SC",serif;color:var(--ink)}
+    .end{background:var(--ink);color:var(--paper);padding:42px 0 47px}
+    .end .wrap{display:flex;gap:25px;align-items:center;justify-content:space-between}
+    .end p{max-width:35em;margin:9px 0 0;color:#d6ccb9;font-size:15px}
+    .end .button{flex:none;background:var(--red);border-color:var(--red)}
+    .end a:not(.button){display:inline-flex;min-height:44px;align-items:center}
+    footer{padding:22px 0 26px;background:#161411;color:#b9ae9c;font-size:11.5px;line-height:1.8}
+    footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px}
+    footer nav{display:flex;flex-wrap:wrap;gap:16px}
+    footer a{text-decoration:none}
+    :focus-visible{outline:3px solid var(--red);outline-offset:4px}
+    @media (max-width:760px){
+      body{font-size:16px}
+      .nav{flex-wrap:wrap;gap:10px 18px;padding:13px 0}
+      .nav nav{order:3;flex:1 1 100%;gap:17px;margin-left:0;border-top:1px solid var(--line);padding-top:5px}
+      .nav .go{margin-left:auto}
+      .hero{grid-template-columns:1fr;padding-top:41px}
+      .features>header{display:block}
+      .features>header p{margin-top:13px}
+      .feature,.note{grid-template-columns:1fr;gap:12px}
+      .end .wrap{display:block}
+      .end .button{display:inline-flex;margin-top:23px}
+    }
+    @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto} *{transition:none!important}}
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">跳到主要内容</a>
+  <header class="nav wrap">
+    <a class="brand" href="#"><i aria-hidden="true">N</i>Nimbus AI</a>
+    <nav aria-label="主导航">
+      <a href="#features">产品</a>
+      <a href="#features">方案</a>
+      <a href="#try">定价</a>
+      <a href="#note">资源</a>
+    </nav>
+    <a class="go" href="#try">免费开始</a>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap">
+      <div>
+        <p class="label">团队工作台 / 改版校样</p>
+        <h1>把工作，<br>放回<em>一页</em>上。</h1>
+        <p>Nimbus 把项目、文档和 AI 纪要放在一起。少切几个窗口，先把今天的三件事做完。</p>
+        <div class="actions">
+          <a class="button" href="#try">免费试用</a>
+          <a class="text-link" href="#features">看它具体做什么 →</a>
+        </div>
+      </div>
+      <aside class="today" aria-label="工作台界面示意">
+        <header>今天 · 10 月 24 日 周二 <span>界面示意</span></header>
+        <ol>
+          <li><span class="tick" aria-hidden="true">✓</span><div><strong>把周会纪要发到项目首页</strong><small>AI 汇总完成 · 有 2 处待确认</small></div></li>
+          <li><span class="tick" aria-hidden="true">✓</span><div><strong>把评审文档放到首页</strong><small>来自知识库 · 3 分钟前更新</small></div></li>
+          <li><span class="tick" aria-hidden="true">✓</span><div><strong>确认下周的值班</strong><small>任务 · 还有 1 个空位</small></div></li>
+        </ol>
+        <footer>3 项任务 · 5 份文档 · 1 位成员在等</footer>
+      </aside>
+    </section>
+
+    <section class="features wrap" id="features">
+      <header>
+        <div><p class="label">它具体做什么</p><h2>三件每天都会遇到的事。</h2></div>
+        <p>写清楚一件事怎么发生、在哪里找到、需要谁确认，比多放三张图标卡更有用。</p>
+      </header>
+      <article class="feature">
+        <h3>01<br>开完会，纪要在同一页</h3>
+        <p>AI 把会议里的决定、待办和负责人放在项目文档里。发出去之前，你可以逐条改；没有听清的地方会留空，不会替你想象。</p>
+      </article>
+      <article class="feature">
+        <h3>02<br>任务、文档、知识库不再走散</h3>
+        <p>一个项目里能直接看到它相关的文档、任务和文件。搜索框找得到的，在项目旁边也能找到，不用再问“最新版在哪个群”。</p>
+      </article>
+      <article class="feature">
+        <h3>03<br>权限跟项目走</h3>
+        <p>把成员加入项目，能看的文档和任务就在那里。需要单独分享一份文件时，再单独设权限。</p>
+      </article>
+    </section>
+
+    <section class="note wrap" id="note">
+      <div><p class="label">校样旁边的批注</p><h2>这版先删掉的三样东西。</h2></div>
+      <div>
+        <p>原稿里的“10,000+ 团队”“99.99% 可用性”“4.9/5 满意度”和一条没有来源的客户引语，在演示页面里都没有出处。这版先不放这些数字，等有真实的统计和授权再补上。</p>
+        <blockquote>没有出处的数字，会把一句本来能说清的话，变成一段没人敢信的话。</blockquote>
+      </div>
+    </section>
+
+    <section class="end" id="plan">
+      <div class="wrap">
+        <div id="try"><p class="label">先试一个项目</p><h2>下一场周会，就够了。</h2><p>把下一场周会放进 Nimbus，不用先迁移所有资料。免费试用页的原稿信息在改版后仍然保留；这里先放一个按钮。</p></div>
+        <div><a class="button" href="#">免费开始</a></div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <span>Nimbus AI · 这页为改版示意；品牌、界面、数字与引语均为演示占位，不代表真实服务。</span>
+      <nav aria-label="页脚"><a href="#">隐私政策</a><a href="#">服务条款</a><a href="#">联系我们</a></nav>
+    </div>
+  </footer>
+</body>
+</html>

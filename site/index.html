@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f1ebde">
+  <meta name="description" content="人味改稿台：把 AI 腔的文案和页面重构成具体、自然、能用的人写的版本。文字与页面两种改稿台，SGLang 驱动，可本地运行。">
+  <title>人味改稿台 · 把 AI 的口气，改回人说话</title>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./demo.css">
+</head>
+<body id="top">
+  <a class="skip" href="#main">跳到主要内容</a>
+  <noscript><p class="noscript">在线样例是静态的改稿对照；切换样例和页面版本需要启用 JavaScript。完整改稿请在本地运行。</p></noscript>
+
+  <header class="site-head">
+    <div class="wrap site-head__in">
+      <a class="brand" href="./" aria-label="人味改稿台首页">
+        <span class="brand__stamp" aria-hidden="true">人</span>
+        <span class="brand__text"><strong>人味改稿台</strong><small>Humanizer Studio</small></span>
+      </a>
+      <nav class="site-nav" aria-label="页内导航">
+        <a href="#copy-demo">文案</a>
+        <a href="#page-demo">页面</a>
+        <a href="#howto">跑起来</a>
+      </nav>
+      <a class="top-link" href="https://github.com/Linagaya/humanizer-studio">GitHub <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero__grid">
+        <div class="hero__copy">
+          <p class="kicker">文案 / 页面 · 一套改稿台</p>
+          <h1 id="hero-title">把 AI 的口气，<br><em>改回人说话。</em></h1>
+          <p class="deck">给它一段原稿或一个 HTML 文件。它会删掉套话、理清重句、重排版面，把数字、限制和承诺留在原地。</p>
+          <div class="hero__links">
+            <a class="button" href="#copy-demo">先看两段样例 <span aria-hidden="true">↓</span></a>
+            <a class="text-link" href="#howto">本地跑起来 <span aria-hidden="true">→</span></a>
+          </div>
+          <ul class="hero__facts" aria-label="产品要点">
+            <li>文字 + HTML 两种稿件</li>
+            <li>SGLang / OpenAI 兼容接口</li>
+            <li>无构建 · 本地运行</li>
+          </ul>
+        </div>
+
+        <aside class="hero-proof" aria-label="改稿摘录">
+          <div class="hero-proof__head"><span>校样摘录</span><span>Proof 01</span></div>
+          <p class="hero-proof__before">在这个快速变化的时代，让我们<span>释放无限可能</span>。</p>
+          <p class="hero-proof__arrow" aria-hidden="true">↓</p>
+          <p class="hero-proof__after">先把今天的三件事做完。</p>
+          <p class="hero-proof__note">删掉的是套话，留下的是能核对的事。</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section copy-demo" id="copy-demo" aria-labelledby="copy-title">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="kicker">01 / 文案样例</p>
+          <h2 id="copy-title">原稿和校样，直接摆在眼前。</h2>
+          <p>点一段样例看结果。红线标出的是原稿里的套话，不是“作者检测器”；改稿保留事实与限制。</p>
+        </header>
+
+        <div class="sample-bar">
+          <div class="sample-tabs" role="group" aria-label="选择一段文案样例">
+            <button class="sample-tab" type="button" data-sample="study" aria-pressed="true">考研计划</button>
+            <button class="sample-tab" type="button" data-sample="product" aria-pressed="false">产品更新</button>
+            <button class="sample-tab" type="button" data-sample="event" aria-pressed="false">活动通知</button>
+          </div>
+          <span class="sample-rule">改稿规则：保留事实 / 数字 / 限制</span>
+        </div>
+
+        <div class="proof-pair">
+          <article class="paper paper--before" aria-labelledby="before-title">
+            <header class="paper__head">
+              <div><span class="paper__no">01</span><h3 id="before-title">原稿</h3></div>
+              <span class="paper__tag">AI 味样稿</span>
+            </header>
+            <div class="paper__body" id="sample-before">在当今这个快速变化的时代，学习效率已经成为每个人都无法忽视的重要课题。对于正在备考的学生而言，如何更好地管理时间、提升专注力，是值得深入思考的问题。
+
+首先，我们需要明确目标，制定清晰而切实可行的学习计划；其次，要善用各种工具和方法，提升学习效率；最后，更要注重复盘与总结，形成完整的闭环。
+
+综上所述，只有把目标、计划、行动与复盘有机结合起来，我们才能真正实现持续成长，释放无限可能。让我们一起，用更加高效的方式，拥抱充满希望的未来！</div>
+          </article>
+
+          <div class="proof-pair__arrow" aria-hidden="true">→</div>
+
+          <article class="paper paper--after" aria-labelledby="after-title">
+            <header class="paper__head">
+              <div><span class="paper__no">02</span><h3 id="after-title">校样</h3></div>
+              <span class="paper__tag">人改过的</span>
+            </header>
+            <div class="paper__body" id="sample-after">备考时最费时间的，常常不是题目，而是坐下来之后不知道先做什么。
+
+先把这周要弄懂的三件事写下来，再给它们各找一个能动手的时刻：哪一天做哪套题，什么时候回看错题，哪一段留给最费脑子的内容。工具够用就行，别把计划花在换工具上。
+
+每晚留十分钟，记下一句“今天卡在哪里”。第二天先处理那一句，再往下走。计划不用一直很漂亮，能接着用才有用。</div>
+          </article>
+        </div>
+        <p class="fineprint">在线演示只显示预置样例，不调用模型，也不是实时模型输出。完整应用会在本机通过 SGLang 生成任意文本，并显示流式进度、规则体检和改写统计。</p>
+      </div>
+    </section>
+
+    <section class="section page-demo" id="page-demo" aria-labelledby="page-title">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="kicker">02 / 页面样例</p>
+          <h2 id="page-title">整页的差别，不只在配色。</h2>
+          <p>左边原稿是一个模板式 AI SaaS 首页：紫蓝渐变、玻璃卡、三列等宽功能卡、匿名证言和无出处的信任数字。右边把版式、说法和取舍一起重排。</p>
+        </header>
+
+        <div class="page-tools">
+          <div class="view-switch" role="group" aria-label="切换页面版本">
+            <button type="button" data-page-view="before" aria-pressed="false">AI 味样稿</button>
+            <button type="button" data-page-view="after" aria-pressed="true">改版校样</button>
+          </div>
+          <a class="text-link" id="open-page" href="./examples/nimbus-after.html" target="_blank" rel="noopener">在新标签打开 <span aria-hidden="true">↗</span></a>
+        </div>
+
+        <div class="frame-shell">
+          <div class="frame-bar"><span>nimbus-<span id="frame-state">after</span>.html</span><span>静态示例页 · 可滚动</span></div>
+          <iframe id="page-frame" src="./examples/nimbus-after.html" title="Nimbus 改版校样"></iframe>
+        </div>
+
+        <ul class="differences" aria-label="改版的主要取舍">
+          <li><span>版式</span><p>三列等宽图标卡，改成三条按内容排的功能说明；首屏从“光斑 + 玻璃仪表盘”改成一张当天的工作台。</p></li>
+          <li><span>说法</span><p>“赋能 / 释放无限可能 / 无缝 / 全新升级”换成可以核对的动作和具体名词。</p></li>
+          <li><span>证据</span><p>无来源的 10,000+ 团队、99.99% 可用性、4.9/5 满意度和匿名证言，先删；有真实数据和授权再放。</p></li>
+        </ul>
+        <p class="fineprint">这组 before / after 是可对照的样例页，展示“页面改稿”的方向；应用里可以粘贴你的完整 HTML，保留链接与脚本后再生成。</p>
+      </div>
+    </section>
+
+    <section class="section howto" id="howto" aria-labelledby="howto-title">
+      <div class="wrap howto__grid">
+        <div>
+          <p class="kicker">03 / 跑起来</p>
+          <h2 id="howto-title">接上你机器上的 SGLang。</h2>
+          <p>服务端只调用 OpenAI 兼容的 <code>/v1/chat/completions</code>，不绑定云厂商。模型设置里可以填本机或远程 SGLang 的 Base URL、模型和可选 API key。</p>
+          <p class="note">仓库内有同协议的 mock 用来验证界面与流式链路；这台开发机没有官方 SGLang 环境，真实 SGLang 端到端请在 Linux + GPU 上运行。</p>
+          <a class="button" href="https://github.com/Linagaya/humanizer-studio">打开 GitHub 仓库 <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="run-block">
+          <div class="code-head"><span>PowerShell</span><button type="button" class="copy" id="copy-run">复制命令</button></div>
+          <pre id="run-code"><code>cd humanizer-studio
+python -m pip install -r requirements.txt
+
+$env:SGLANG_BASE_URL = "http://127.0.0.1:30000/v1"
+$env:SGLANG_MODEL = "humanizer-model"
+python server.py</code></pre>
+          <p class="run-url">打开 <code>http://127.0.0.1:8765</code>。首次使用可以在右上角「模型设置」里换地址与模型。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot__in">
+      <p>人味改稿台 · Humanizer Studio</p>
+      <p><a href="https://github.com/Linagaya/humanizer-studio">GitHub</a><span aria-hidden="true"> · </span><a href="#top">回到开头 ↑</a></p>
+    </div>
+  </footer>
+
+  <script src="./demo.js"></script>
+</body>
+</html>
